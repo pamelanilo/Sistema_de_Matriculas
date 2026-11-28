@@ -1,0 +1,6 @@
+package br.edu.lab03.matriculas.controller;
+import br.edu.lab03.matriculas.model.PeriodoMatricula; import br.edu.lab03.matriculas.repository.PeriodoRepository; import br.edu.lab03.matriculas.service.PeriodoService; import jakarta.validation.Valid; import java.util.List;
+import org.springframework.http.*; import org.springframework.security.access.prepost.PreAuthorize; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/periodos") @PreAuthorize("hasRole('SECRETARIA')")
+public class PeriodoController {private final PeriodoRepository repo;private final PeriodoService service;public PeriodoController(PeriodoRepository r,PeriodoService s){repo=r;service=s;}@GetMapping public List<PeriodoMatricula> listar(){return repo.findAll();}@PostMapping @ResponseStatus(HttpStatus.CREATED) public PeriodoMatricula criar(@Valid @RequestBody PeriodoMatricula p){return repo.save(p);}@PutMapping("/{id}") public PeriodoMatricula editar(@PathVariable String id,@Valid @RequestBody PeriodoMatricula p){return repo.save(new PeriodoMatricula(id,p.semestre(),p.inicio(),p.fim(),p.encerrado()));}@PostMapping("/{id}/encerrar") public PeriodoMatricula encerrar(@PathVariable String id){return service.encerrar(id);} }
+
