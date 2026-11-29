@@ -24,10 +24,13 @@ classDiagram
   PeriodoMatricula "1" --> "*" Disciplina : semestre
   class Usuario { id; nome; email; senha; role; cursoId }
   class Curso { id; codigo; nome; creditosObrigatorios; creditosOptativos }
-  class Disciplina { id; codigo; nome; tipo; professorId; semestre; status; matriculados }
+  class Disciplina { id; codigo; nome; tipo; cursoId; professorId; semestre; status; matriculados }
   class Matricula { id; alunoId; disciplinaId; semestre; status; criadaEm }
   class PeriodoMatricula { id; semestre; inicio; fim; encerrado }
 ```
+
+Cada oferta é identificada de forma única pelo par `codigo + semestre`. Assim, uma mesma disciplina pode ser ofertada novamente sem sobrescrever o histórico anterior.
+
 
 ## Arquitetura
 

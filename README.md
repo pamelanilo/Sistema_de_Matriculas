@@ -86,9 +86,9 @@ O índice composto único `(alunoId, disciplinaId)` bloqueia duplicidade. A atua
 ### MongoDB Atlas
 
 1. Crie um cluster (M0 serve para demonstração), um usuário de banco e libere seu IP em *Network Access*.
-2. Copie `.env.example` para `.env` e troque `MONGODB_URI` pela string `mongodb+srv://.../matriculas`.
+2. Copie `backend/.env.example` para `backend/.env` e troque `MONGODB_URI` pela conexão do seu cluster, incluindo `/matriculas` antes dos parâmetros.
 3. Defina `JWT_SECRET` com no mínimo 32 caracteres aleatórios. Não versione `.env`.
-4. Exporte as variáveis no terminal/IDE. O Spring lê diretamente as variáveis do processo; o Vite usa `frontend/.env` com `VITE_API_URL`.
+4. O back-end lê `backend/.env` no desenvolvimento e também aceita variáveis do processo em produção. O Vite usa `frontend/.env` com `VITE_API_URL`.
 
 | Variável | Uso |
 |---|---|
@@ -108,11 +108,14 @@ mvn spring-boot:run
 
 # terminal 2
 cd frontend
-npm install
+Copy-Item .env.example .env
+npm ci
 npm run dev
 ```
 
 Acesse `http://localhost:5173`. Swagger: `http://localhost:8080/swagger-ui.html`.
+
+Um roteiro completo, incluindo criação do usuário no Atlas, liberação de IP, solução de erros e validação dos três perfis, está em [`docs/GUIA_EXECUCAO.md`](docs/GUIA_EXECUCAO.md).
 
 ### Credenciais fictícias
 
@@ -138,7 +141,7 @@ Principais bases: `/api/auth`, `/api/usuarios`, `/api/cursos`, `/api/disciplinas
 
 ```powershell
 cd backend; mvn test
-cd ../frontend; npm run lint; npm run build
+cd ../frontend; npm ci; npm run lint; npm run build
 ```
 
 Os testes cobrem autenticação válida/inválida, duplicidade, período encerrado, falta de vagas, limites obrigatórios/optativos, cancelamento, cobrança e limiar de ativação. O filtro de segurança e `@PreAuthorize` protegem os três perfis; o pipeline repete build, testes e lint a cada push/PR.
@@ -148,7 +151,7 @@ Os testes cobrem autenticação válida/inválida, duplicidade, período encerra
 | Requisito | Implementação | Teste |
 |---|---|---|
 | RF01/RNF03 | `security/`, `AuthService` | `AuthServiceTest` |
-| RF02 | `AcademicoController`, `UsuarioService` | validação no build/API |
+| RF02 | `AcademicoController`, `UsuarioService` e CRUDs React | validação no build/API e fluxo manual |
 | RF03/RF05 | `PeriodoService` | `PeriodoServiceTest` |
 | RF04/RNF05 | `MatriculaService`, índices MongoDB | `MatriculaServiceTest` |
 | RF06 | `ProfessorController` | autorização e consulta filtrada |
@@ -167,7 +170,7 @@ docs/                    API e diagramas editáveis
 ## Limitações conhecidas
 
 - Não há recuperação de senha, envio real de cobrança ou deploy, pois dependem de serviços/credenciais externos.
-- Edição avançada no front-end é enxuta; a API oferece operações de atualização completas.
+- A integração de cobrança é simulada por contrato, pois o laboratório não fornece um serviço externo.
 - A criação do primeiro usuário depende da carga opcional; em produção, faça bootstrap controlado e desative-a.
 
 ## Autoria e licença

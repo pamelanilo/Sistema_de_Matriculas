@@ -1,7 +1,10 @@
 spring:
   application.name: sistema-matriculas
-  data.mongodb:
+  config:
+    import: optional:file:./.env[.properties]
+  mongodb:
     uri: ${MONGODB_URI:mongodb://localhost:27017/matriculas}
+  data.mongodb:
     auto-index-creation: true
 server:
   port: ${SERVER_PORT:8080}

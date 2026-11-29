@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 @RestControllerAdvice
 public class ApiExceptionHandler {
+ @ExceptionHandler(AutenticacaoException.class) ResponseEntity<Erro> autenticacao(AutenticacaoException e){return resposta(HttpStatus.UNAUTHORIZED,e.getMessage(),List.of());}
  @ExceptionHandler(RegraNegocioException.class) ResponseEntity<Erro> regra(RegraNegocioException e){return resposta(HttpStatus.UNPROCESSABLE_ENTITY,e.getMessage(),List.of());}
  @ExceptionHandler(DuplicateKeyException.class) ResponseEntity<Erro> duplicado(){return resposta(HttpStatus.CONFLICT,"Registro duplicado",List.of());}
  @ExceptionHandler(NoSuchElementException.class) ResponseEntity<Erro> naoEncontrado(NoSuchElementException e){return resposta(HttpStatus.NOT_FOUND,e.getMessage(),List.of());}
